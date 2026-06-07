@@ -1,0 +1,80 @@
+# Keep README.md only; do not upload paper notes or auxiliary markdown files.
+*.md
+!README.md
+
+# Paper and extracted text
+*.pdf
+paper.txt
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE / OS
+.idea/
+.vscode/
+.cursor/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local agent/tooling traces
+mcps/
+agent-tools/
+agent-transcripts/
+
+# Datasets, outputs and generated artifacts
+data/
+runs/
+wandb/
+outputs/
+checkpoints/
+logs/
+*.log
+*.tmp
+*.bak
+
+# Model weights and numerical blobs
+*.pth
+*.pt
+*.ckpt
+*.pytmodel
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pkl
+
+# Third-party repositories/dependencies
+external/
+tiny-cuda-nn/
+
+# Build products
+build/
+**/build/
+dist/
+cmake-build-*/
+*.o
+*.obj
+*.lib
+*.dll
+*.exp
+*.a
+
+# Jupyter
+.ipynb_checkpoints/

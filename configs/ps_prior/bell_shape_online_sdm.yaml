@@ -1,0 +1,66 @@
+train_dataset_typename: bell_shape_online_sdm
+name: bell_shape_online_sdm
+
+####network#####
+network: shape
+database_name: syn/bell
+apply_occ_loss: true
+occ_loss_step: 20000
+
+use_online_ps_prior: true
+pretrained_outer_light_ckpt: ''
+ps_prior_weight: 0.1
+ps_prior_min_weight: 0.01
+online_ps_start_step: 0
+online_ps_interval: 1
+online_ps_downsample_ratio: 1.0
+online_ps_max_views: 1
+online_ps_ray_chunk: 1024
+ps_relight_cfg:
+  env_light_ckpts:
+    - data/env_light/light_0.pth
+    - data/env_light/light_1.pth
+    - data/env_light/light_2.pth
+    - data/env_light/light_3.pth
+  light_exp_max: 0.0
+ps_sdm_cfg:
+  repo_path: ''
+  module: network.sdm_unips_official
+  class_name: OfficialSDMUNiPS
+  function_name: ''
+  checkpoint: ''
+  device: cuda
+  kwargs:
+    repo_path: external/SDM-UniPS-CVPR2023
+    checkpoint_root: external/SDM-UniPS-CVPR2023/checkpoint/checkpoint
+    pixel_samples: 10000
+    canonical_resolution: 256
+    inference_resolution: 0
+    device: cuda
+
+######loss######
+loss: ['nerf_render','eikonal','std','init_sdf_reg','occ','ps_prior']
+val_metric: ['shape_render']
+key_metric_name: psnr
+eikonal_weight: 0.1
+freeze_inv_s_step: 15000
+
+####dataset#####
+train_dataset_type: dummy
+train_dataset_cfg:
+  database_name: syn/bell
+val_set_list:
+  -
+    name: val
+    type: dummy
+    cfg:
+      database_name: syn/bell
+
+####trainier####
+optimizer_type: adam
+lr_type: warm_up_cos
+lr_cfg: {}
+total_step: 300000
+val_interval: 5000
+save_interval: 1000
+train_log_step: 20
